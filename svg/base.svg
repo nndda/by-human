@@ -14,10 +14,6 @@
     text {
       font: 16px monospace;
     }
-
-    #withLoveByHuman {
-      font: bold 16px monospace;
-    }
   </style>
 
   <rect
@@ -29,7 +25,7 @@
 
   <text x="1ch" y="18" fill="{textColor_made}">Made</text>
 
-  <text x="1ch" id="withLoveByHuman"><!--
+  <text x="1ch" id="textAnim" style="font:700 16px monospace"><!--
 
     --><tspan fill="{textColor_withLove}" x="6ch" dy="-4">with ♥</tspan><!--
 

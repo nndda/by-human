@@ -14,10 +14,6 @@
     text {
       font: 12px monospace;
     }
-
-    #withLoveByHuman {
-      font: bold 12px monospace;
-    }
   </style>
 
   <defs>
@@ -39,7 +35,7 @@
 
   <text x="1.5ch" y="12" fill="{textColor_made}">Made</text>
 
-  <text x="1.5ch" id="withLoveByHuman" clip-path="url(#clipRect)"><!--
+  <text x="1.5ch" id="textAnim" style="font:700 12px monospace" clip-path="url(#clipRect)"><!--
 
     --><tspan fill="{textColor_withLove}" x="1.5ch" dy="10">with ♥</tspan><!--
 
