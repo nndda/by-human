@@ -26,14 +26,19 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "build": "bun --bun run ./index.ts --build",
-    "typecheck": "bun check"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:svg": "bun --bun run ./index.ts --build",
+    "typecheck": "bun check",
+    "preview": "vite preview"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "svgo": "^4.1.0"
+    "@types/bun": "^1.4.5",
+    "svgo": "^4.1.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
   },
-  "peerDependencies": {
-    "typescript": "^7"
+  "dependencies": {
+    "imagescript": "^4.0.1"
   }
 }
