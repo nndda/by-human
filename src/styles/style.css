@@ -185,7 +185,7 @@ input[type="color"] {
   /*align-items: stretch;*/
   gap: 1.25em;
 
-  & > label {
+  & > :is(label, .fl) {
     display: flex;
     align-items: center;
     justify-content: space-between;
