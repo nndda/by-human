@@ -227,3 +227,12 @@ input[type="color"] {
   background-size: var(--s) var(--s), calc(var(--s)/5) calc(var(--s)/5);
   background-position: 4em;
 }
+
+#download-buttons {
+  position: relative;
+}
+
+#saving-indicator {
+  position: absolute;
+  bottom: -2em;
+}
