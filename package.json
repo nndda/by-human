@@ -1,29 +1,13 @@
 {
-  "name": "@nnda/human.svg",
-  "description": "Made with ♥︎, by human",
-  "version": "1.1.0",
-  "homepage": "https://github.com/nndda/human.svg#readme",
-  "license": "CC0-1.0",
+  "name": "by-human",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/nndda/by-human#readme",
   "author": {
     "name": "nnda",
     "url": "https://nnda.dev/",
     "email": "talk@nnda.dev"
   },
-  "keywords": [
-    "badges"
-  ],
-  "funding": {
-    "type": "patreon",
-    "url": "https://www.patreon.com/nnda"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nndda/human.svg.git"
-  },
-  "files": [
-    "./dist/*"
-  ],
-  "module": "index.ts",
   "type": "module",
   "scripts": {
     "dev": "vite",
