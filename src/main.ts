@@ -31,14 +31,14 @@ window.addEventListener("DOMContentLoaded", async () => {
       light: {
         bgColor: "#f6f6f6",
         textColor: {
-          made: "#0c0c09",
+          made: "#0d0e12",
           withLove: "#a60638",
           byHuman: "#724c0a",
         },
       },
 
       dark: {
-        bgColor: "#0c0c09",
+        bgColor: "#0d0e12",
         textColor: {
           made: "#eaeaea",
           withLove: "#ff6797",
