@@ -8,7 +8,8 @@ export default function(svg: SVGSVGElement) {
         .getElementsByTagName("animate")[0]
         .getAttribute("dur")
     )
-  , { width, height } = svg.getBoundingClientRect()
+  , width = parseInt(svg.getAttribute("width"))
+  , height = parseInt(svg.getAttribute("height"))
 
   , framesTotal = duration * 24
   , frameOptions: FrameOptions = {

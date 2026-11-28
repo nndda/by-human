@@ -59,7 +59,8 @@ export function rasterize(svg: SVGSVGElement): Promise<Blob> {
     const
       promise = new Promise<Blob>((y, n) => (resolve = y, reject = n))
     , image = new Image()
-    , { width, height } = svg.getBoundingClientRect()
+    , width = parseInt(svg.getAttribute("width"))
+    , height = parseInt(svg.getAttribute("height"))
     ;
 
     image.addEventListener("error", reject);
