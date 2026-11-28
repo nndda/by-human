@@ -228,6 +228,11 @@ input[type="color"] {
   background-position: 4em;
 }
 
+#preview-container-svg {
+  scale: 1.75;
+  contain: paint;
+}
+
 #download-buttons {
   position: relative;
 }
