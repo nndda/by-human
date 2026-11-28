@@ -1,7 +1,7 @@
 import fs from "fs";
 import { optimize, type Config } from "svgo";
 
-interface BadgeVariant {
+export interface BadgeVariant {
   bgColor: string,
   textColor: {
     made: string,
@@ -43,14 +43,26 @@ if (process.argv.includes("--build")) {
     "base",
     "base.88x31",
   ]) {
-    const svgBaseStr = fs.readFileSync("./svg/" + base + ".svg", { encoding: "utf8" });
+    const
+      svgBaseStr = fs.readFileSync("./svg/" + base + ".svg", { encoding: "utf8" })
+    , pref = base.split(".")[1]
+    , prefName = (pref ? pref + "." : "")
+    ;
+
+    fs.writeFileSync(
+      "./package/dist/" + prefName + "template" + ".svg",
+      optimize(
+        svgBaseStr.replace(/<svg/, `<svg id="badge-template"`),
+        svgoConf,
+      ).data,
+    );
 
     for (const variant in variants) {
       const
         data = variants[variant]!
-      , pref = base.split(".")[1]
       , svgVariant = svgBaseStr
           // lord forgive me
+          .replace(`id="textAnim"`, "")
           .replaceAll("{bgColor}", data.bgColor)
           .replaceAll("{textColor_made}", data.textColor.made)
           .replaceAll("{textColor_withLove}", data.textColor.withLove)
@@ -58,7 +70,7 @@ if (process.argv.includes("--build")) {
       ;
 
       fs.writeFileSync(
-        "./dist/" + (pref ? pref + "." : "") + variant + ".svg",
+        "./package/dist/" + prefName + variant + ".svg",
         optimize(svgVariant, svgoConf).data,
       );
     }
