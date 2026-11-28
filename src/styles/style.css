@@ -233,6 +233,10 @@ input[type="color"] {
   contain: paint;
 }
 
+#preset-buttons button {
+  text-transform: capitalize;
+}
+
 #download-buttons {
   position: relative;
 }
