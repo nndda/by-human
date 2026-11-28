@@ -106,6 +106,27 @@ window.addEventListener("DOMContentLoaded", async () => {
     );
   }
 
+  const
+    presetButtonsContainer = d
+      .getElementById("preset-buttons")
+  ;
+  for (const preset in presets) {
+    const btn = d.createElement("button");
+    btn.textContent = preset;
+    btn.addEventListener("click", () => {
+      Object.assign(currentBadgeConf, presets[preset]);
+
+      inputs.bgColor.value = currentBadgeConf.bgColor;
+      inputs.textColor.made.value = currentBadgeConf.textColor.made;
+      inputs.textColor.byHuman.value = currentBadgeConf.textColor.byHuman;
+      inputs.textColor.withLove.value = currentBadgeConf.textColor.withLove;
+
+      updateCurrentBadge();
+    });
+
+    presetButtonsContainer.appendChild(btn);
+  }
+
   interface Formats {
     [format: string] : {
       callback: Function,
