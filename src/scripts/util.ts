@@ -12,6 +12,7 @@ const formats = [
   "png",
   "gif",
   "webp",
+  "apng",
 ] as const;
 
 export const Blobify = formats.reduce((prev, format) => {

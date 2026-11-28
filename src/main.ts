@@ -131,6 +131,12 @@ window.addEventListener("DOMContentLoaded", async () => {
           await converter.webp(getCurrentSVG());
         },
       },
+
+      APNG: {
+        async callback() {
+          await converter.apng(getCurrentSVG());
+        },
+      },
     } as const
 
   ;
