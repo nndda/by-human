@@ -33,13 +33,13 @@
     fill="{bgColor}"
   />
 
-  <text x="1.5ch" y="12" fill="{textColor_made}">Made</text>
+  <text x=".5ch" y="12" fill="{textColor_made}">{textcontent}</text>
 
-  <text x="1.5ch" id="textAnim" style="font:700 12px monospace" clip-path="url(#clipRect)"><!--
+  <text x=".5ch" id="textAnim" style="font:700 12px monospace" clip-path="url(#clipRect)"><!--
 
-    --><tspan fill="{textColor_withLove}" x="1.5ch" dy="10">with ♥</tspan><!--
+    --><tspan fill="{textColor_withLove}" x=".5ch" dy="10">with ♥</tspan><!--
 
-    --><tspan fill="{textColor_byHuman}" x="1.5ch" dy="14">by human</tspan><!--
+    --><tspan fill="{textColor_byHuman}" x=".5ch" dy="14">by human</tspan><!--
 
     --><!-- NOTE: '22' cuz need to compensate/adjust for the 'y' letter's "tail" --><!--
 

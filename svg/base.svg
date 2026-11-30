@@ -10,12 +10,6 @@
   height="26"
   width="150"
 >
-  <style>
-    text {
-      font: 16px monospace;
-    }
-  </style>
-
   <rect
     rx="4"
     width="100%"
@@ -23,28 +17,40 @@
     fill="{bgColor}"
   />
 
-  <text x="1ch" y="18" fill="{textColor_made}">Made</text>
+  <text
+    y="18"
+    x="1ch"
+    fill="{textColor_made}"
+    style="font: 16px monospace"
+    letter-spacing=".1ch"
+  ><!--
+    --><tspan>{textcontent}</tspan><!--
 
-  <text x="1ch" id="textAnim" style="font:700 16px monospace"><!--
+    --><tspan
+        id="textAnim"
+        dy="-4"
+        style="font:700 16px monospace"
+    ><!--
 
-    --><tspan fill="{textColor_withLove}" x="6ch" dy="-4">with ♥</tspan><!--
+      --><tspan fill="{textColor_withLove}" dx="1ch">with ♥</tspan><!--
 
-    --><tspan fill="{textColor_byHuman}" x="6ch" dy="22">by human</tspan><!--
+      --><tspan fill="{textColor_byHuman}" dx="-6.75ch" dy="22">by human</tspan><!--
+                                               ^ the cost of letter-spacing
+      --><!-- NOTE: '22' cuz need to compensate/adjust for the 'y' letter's "tail" --><!--
 
-    --><!-- NOTE: '22' cuz need to compensate/adjust for the 'y' letter's "tail" --><!--
-
-    --><animate
-      attributeName="y"
-      dur="3.5s"
-      values="0; 0; 22; 22; 0"
-      keyTimes="0; 0.4; 0.5; 0.9; 1"
-      repeatCount="indefinite"
-      calcMode="spline"
-      keySplines="
-        0.33 1 0.68 1;
-        0.33 1 0.68 1;
-        0.33 1 0.68 1;
-        0.33 1 0.68 1"
-    /><!--
+      --><animate
+        attributeName="y"
+        dur="3.5s"
+        values="0; 0; 22; 22; 0"
+        keyTimes="0; 0.4; 0.5; 0.9; 1"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keySplines="
+          0.33 1 0.68 1;
+          0.33 1 0.68 1;
+          0.33 1 0.68 1;
+          0.33 1 0.68 1"
+      /><!--
+    --></tspan><!--
   --></text>
 </svg>
