@@ -23,6 +23,6 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
-    "imagescript": "^4.0.1"
+    "imagescript": "^4.2.0"
   }
 }
