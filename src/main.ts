@@ -1,7 +1,7 @@
 import type { BadgeVariant } from "../";
 
-import badgeTemplateDefault from "../package/dist/template.svg?raw";
-import badgeTemplate88x31 from "../package/dist/88x31.template.svg?raw";
+import badgeTemplateDefault from "./template.svg?raw";
+import badgeTemplate88x31 from "./88x31.template.svg?raw";
 
 import { strReplace, saveFile } from "./scripts/util";
 

@@ -2,8 +2,8 @@
 node_modules
 
 dist-app
-package/dist/*.template.svg
-package/dist/template.svg
+*.template.svg
+template.svg
 
 # output
 out

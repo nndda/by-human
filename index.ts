@@ -55,7 +55,7 @@ if (process.argv.includes("--build")) {
     ;
 
     fs.writeFileSync(
-      "./package/dist/" + prefName + "template" + ".svg",
+      "./src/" + prefName + "template" + ".svg",
       optimize(
         svgBaseStr.replace(/<svg/, `<svg id="badge-template"`),
         svgoConf,
@@ -75,7 +75,7 @@ if (process.argv.includes("--build")) {
       ;
 
       fs.writeFileSync(
-        "./package/dist/" + prefName + variant + ".svg",
+        "./package/svg/" + prefName + variant + ".svg",
         optimize(svgVariant, svgoConf).data,
       );
     }
