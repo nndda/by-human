@@ -23,8 +23,9 @@ export const Blobify = formats.reduce((prev, format) => {
   return prev;
 }, {} as Record<typeof formats[number], Blobifier>);
 
-const saverA = document.getElementById("saver") as HTMLAnchorElement;
 export function saveFile(data: Blob, filename: string) {
+  const saverA = document.getElementById("saver") as HTMLAnchorElement;
+
   saverA.download = filename;
   saverA.href = URL.createObjectURL(data);
   saverA.click();
