@@ -22,6 +22,7 @@
     "url": "git+https://github.com/nndda/by-human.git"
   },
   "files": [
-    "./dist/*"
+    "./svg/*",
+    "./gif/*"
   ]
 }
