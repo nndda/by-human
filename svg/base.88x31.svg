@@ -35,7 +35,7 @@
 
   <text x=".5ch" y="12" fill="{textColor_made}">{textcontent}</text>
 
-  <text x=".5ch" id="textAnim" style="font:700 12px monospace" clip-path="url(#clipRect)"><!--
+  <text x=".5ch" style="font:700 12px monospace" clip-path="url(#clipRect)"><!--
 
     --><tspan fill="{textColor_withLove}" x=".5ch" dy="10">with ♥</tspan><!--
 

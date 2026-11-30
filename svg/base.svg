@@ -27,7 +27,6 @@
     --><tspan>{textcontent}</tspan><!--
 
     --><tspan
-        id="textAnim"
         dy="-4"
         style="font:700 16px monospace"
     ><!--
