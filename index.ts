@@ -1,7 +1,10 @@
 import fs from "fs";
 import { optimize, type Config } from "svgo";
 
+import { HumanThingsAll } from "./svg/dev/human";
+
 export interface BadgeVariant {
+  text: typeof HumanThingsAll[number],
   bgColor: string,
   textColor: {
     made: string,
@@ -16,6 +19,7 @@ if (process.argv.includes("--build")) {
     variants: Record<string, BadgeVariant> = {
 
       light: {
+        text: "Made",
         bgColor: "#f6f6f6",
         textColor: {
           made: "#0d0e12",
@@ -25,6 +29,7 @@ if (process.argv.includes("--build")) {
       },
 
       dark: {
+        text: "Made",
         bgColor: "#0d0e12",
         textColor: {
           made: "#eaeaea",

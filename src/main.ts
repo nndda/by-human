@@ -8,7 +8,7 @@ import { strReplace, saveFile } from "./scripts/util";
 import { serialize } from "./scripts/svg";
 import converter from "./scripts/converter";
 
-import { HumanThings } from "../svg/dev/human";
+import { HumanThings, HumanThingsAll } from "../svg/dev/human";
 
 window.addEventListener("DOMContentLoaded", async () => {
   const
@@ -31,6 +31,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   , presets: Record<string, BadgeVariant> = {
 
       light: {
+        text: "Made",
         bgColor: "#f6f6f6",
         textColor: {
           made: "#0d0e12",
@@ -40,6 +41,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       },
 
       dark: {
+        text: "Made",
         bgColor: "#0d0e12",
         textColor: {
           made: "#eaeaea",
@@ -91,7 +93,10 @@ window.addEventListener("DOMContentLoaded", async () => {
     inputs.text.appendChild(optGroup);
   }
 
+  inputs.text.value = currentBadgeConf.text;
+
   inputs.text.addEventListener("change", () => {
+    currentBadgeConf.text = inputs.text.value as typeof HumanThingsAll[number];
     updateCurrentBadge();
   });
 
@@ -134,7 +139,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   function updateCurrentBadge() {
     requestAnimationFrame(() => {
       previewContEl.innerHTML = strReplace(badges[getCurrentBadgeStyle()].template, {
-        "{textcontent}": inputs.text.value,
+        "{textcontent}": currentBadgeConf.text,
         "{bgcolor}": currentBadgeConf.bgColor,
         "{textcolor_made}": currentBadgeConf.textColor.made,
         "{textcolor_withlove}": currentBadgeConf.textColor.withLove,
