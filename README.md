@@ -4,10 +4,10 @@ Animated badges for works and arts made with ♥︎ by human.
 
 | Variant | Preview | URL |
 | --- | --- | --- |
-| Light | <img src="package/dist/light.svg"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/dist/light.svg` |
-| Dark  | <img src="package/dist/dark.svg">  | `https://cdn.jsdelivr.net/npm/@nnda/by-human/dist/dark.svg` |
-| 88x31 Light | <img src="package/dist/88x31.light.svg"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/dist/88x31.light.svg` |
-| 88x31 Dark  | <img src="package/dist/88x31.dark.svg"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/dist/88x31.dark.svg` |
+| Light | <img src="https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/light.svg"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/light.svg` |
+| Dark  | <img src="https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/dark.svg">  | `https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/dark.svg` |
+| 88x31 Light | <img src="https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/88x31.light.svg"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/88x31.light.svg` |
+| 88x31 Dark  | <img src="[package/dist/88x31.dark.svg](https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/88x31.dark.svg)"> | `https://cdn.jsdelivr.net/npm/@nnda/by-human/svg/88x31.dark.svg` |
 
 <br>
 
