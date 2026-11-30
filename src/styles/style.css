@@ -60,7 +60,7 @@ main {
   gap: 1.5em;
   grid-template-columns: 50% 50%;
 
-  & > :is(h1, footer) {
+  & > :is(h1, footer, fieldset) {
     grid-column: span 2;
     width: 100%;
   }
@@ -154,6 +154,24 @@ input[type="color"] {
   border-radius: var(--br);
 }
 
+label:has(> select) {
+  flex-grow: 1;
+  width: 100%;
+}
+
+select {
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: 0;
+  width: 100%;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent)
+  }
+}
+
 :is(ul, menu) {
   display: flex;
   gap: .5em;
@@ -211,6 +229,7 @@ input[type="color"] {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-block: 2.5em;
   flex-grow: 1;
   /*margin-top: calc((.3em + 1lh) * .5);*/
   /*min-height: 7lh;*/

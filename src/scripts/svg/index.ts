@@ -30,12 +30,16 @@ export function serialize(svgOriginal: SVGSVGElement, preserveAnim?: true): Blob
     const svg = svgOriginal.cloneNode(true) as SVGSVGElement;
 
     if (!preserveAnim) {
+      const
+        svgAnim = svg.querySelector("*:has(> animate)") as SVGTextElement | SVGTSpanElement
+      , svgAnimOriginal = svgOriginal.querySelector("*:has(> animate)") as SVGTextElement | SVGTSpanElement
+      ;
+
       svg.getElementsByTagName("animate")[0].remove();
 
-      svg.getElementById("textAnim")
-        .setAttribute(
+      svgAnim.setAttribute(
           "y",
-          (svgOriginal.getElementById("textAnim") as SVGTextElement).y.animVal[0].valueAsString,
+          svgAnimOriginal.y.animVal[0].valueAsString,
         )
       ;
     }

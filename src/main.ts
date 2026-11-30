@@ -8,6 +8,8 @@ import { strReplace, saveFile } from "./scripts/util";
 import { serialize } from "./scripts/svg";
 import converter from "./scripts/converter";
 
+import { HumanThings } from "../svg/dev/human";
+
 window.addEventListener("DOMContentLoaded", async () => {
   const
     d = document
@@ -67,13 +69,54 @@ window.addEventListener("DOMContentLoaded", async () => {
       style: {
         default: d.getElementById("style-default") as HTMLInputElement,
         "88x31": d.getElementById("style-8831") as HTMLInputElement,
-      }
+      },
+
+      text: d.getElementById("badge-text-select") as HTMLSelectElement,
 
     } as const
   ;
 
+  for (const kind in HumanThings) {
+    const optGroup = d.createElement("optgroup");
+    optGroup.label = kind;
+
+    for (const stuff of HumanThings[kind]) {
+      const opt = d.createElement("option");
+      opt.textContent = stuff;
+      opt.value = stuff;
+
+      optGroup.appendChild(opt);
+    }
+
+    inputs.text.appendChild(optGroup);
+  }
+
+  inputs.text.addEventListener("change", () => {
+    updateCurrentBadge();
+  });
+
   function getCurrentSVG() {
-    return d.getElementById("badge-template") as unknown as SVGSVGElement;
+    return previewContEl.querySelector("svg") as unknown as SVGSVGElement;
+  }
+
+  function responsiviziseifyifySVG() {
+    const
+      svg = getCurrentSVG()
+                                         // kinda dum
+    , width = getCurrentBadgeStyle() === "88x31" ? "88" : (Math.ceil(
+        svg.getElementsByTagName("text")[0].getBBox().width
+        + 19 // right padding
+      ).toString())
+    ;
+
+    svg.setAttribute("width", width);
+    svg.setAttribute(
+      "viewBox",
+      svg
+        .getAttribute("viewBox")
+        .replace(/0 0 \d+ (\d+)/, "0 0 " + width + " $1")
+      ,
+    );
   }
 
   function getCurrentBadgeStyle() {
@@ -91,11 +134,14 @@ window.addEventListener("DOMContentLoaded", async () => {
   function updateCurrentBadge() {
     requestAnimationFrame(() => {
       previewContEl.innerHTML = strReplace(badges[getCurrentBadgeStyle()].template, {
+        "{textcontent}": inputs.text.value,
         "{bgcolor}": currentBadgeConf.bgColor,
         "{textcolor_made}": currentBadgeConf.textColor.made,
         "{textcolor_withlove}": currentBadgeConf.textColor.withLove,
         "{textcolor_byhuman}": currentBadgeConf.textColor.byHuman,
       });
+
+      responsiviziseifyifySVG();
     });
 
     localStorage.setItem(
