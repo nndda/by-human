@@ -229,7 +229,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 2.5em;
+  min-height: 150px;
   flex-grow: 1;
   /*margin-top: calc((.3em + 1lh) * .5);*/
   /*min-height: 7lh;*/
