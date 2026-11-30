@@ -67,7 +67,6 @@ if (process.argv.includes("--build")) {
         data = variants[variant]!
       , svgVariant = svgBaseStr
           // lord forgive me
-          .replace(`id="textAnim"`, "")
           .replaceAll("{bgColor}", data.bgColor)
           .replaceAll("{textColor_made}", data.textColor.made)
           .replaceAll("{textColor_withLove}", data.textColor.withLove)
