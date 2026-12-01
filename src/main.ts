@@ -167,6 +167,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     btn.addEventListener("click", () => {
       Object.assign(currentBadgeConf, presets[preset]);
 
+      inputs.text.value = currentBadgeConf.text;
       inputs.bgColor.value = currentBadgeConf.bgColor;
       inputs.textColor.made.value = currentBadgeConf.textColor.made;
       inputs.textColor.byHuman.value = currentBadgeConf.textColor.byHuman;
