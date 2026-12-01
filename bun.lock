@@ -5,7 +5,7 @@
     "": {
       "name": "human.svg",
       "dependencies": {
-        "imagescript": "^4.2.0",
+        "imagescript": "^4.2.1",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
@@ -126,7 +126,7 @@
 
     "fsevents": ["fsevents@2.3.3", "", { "os": "darwin", "hasInstallScript": true }, "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw=="],
 
-    "imagescript": ["imagescript@4.2.0", "", {}, "sha512-Qc8rtg0JGGooss60clVwxlOZtOez9lPo47akuwt/hdhc0UnS3FZLSs3zjkvIsubpbMK50ZW0xutWjaubhcj8KQ=="],
+    "imagescript": ["imagescript@4.2.1", "", {}, "sha512-PFfTuFUgFyfO38FYEfCly/118WMv6yAXQqRjRK1AJdXHPfxbwWln9yZ3t/bp/eDMEaeLSVEdn0lhjAr68tnFKQ=="],
 
     "lightningcss": ["lightningcss@1.33.0", "", { "dependencies": { "detect-libc": "^2.0.3" }, "optionalDependencies": { "lightningcss-android-arm64": "1.33.0", "lightningcss-darwin-arm64": "1.33.0", "lightningcss-darwin-x64": "1.33.0", "lightningcss-freebsd-x64": "1.33.0", "lightningcss-linux-arm-gnueabihf": "1.33.0", "lightningcss-linux-arm64-gnu": "1.33.0", "lightningcss-linux-arm64-musl": "1.33.0", "lightningcss-linux-x64-gnu": "1.33.0", "lightningcss-linux-x64-musl": "1.33.0", "lightningcss-win32-arm64-msvc": "1.33.0", "lightningcss-win32-x64-msvc": "1.33.0" } }, "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA=="],
 
