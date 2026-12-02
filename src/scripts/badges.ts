@@ -17,10 +17,9 @@ export const
 
   } as const
 
-, presets: Record<string, BadgeVariant > = {
+, presets: Record<string, Partial<BadgeVariant>> = {
 
     light: {
-      text: "Made",
       bgColor: "#f6f6f6",
       textColor: {
         made: "#0d0e12",
@@ -30,7 +29,6 @@ export const
     },
 
     dark: {
-      text: "Made",
       bgColor: "#0d0e12",
       textColor: {
         made: "#eaeaea",

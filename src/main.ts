@@ -99,7 +99,11 @@ window.addEventListener("DOMContentLoaded", async () => {
     const btn = d.createElement("button");
     btn.textContent = preset;
     btn.addEventListener("click", () => {
+      const currentText = inputs.text.value as typeof HumanThingsAll[number];
+
       Object.assign(current, presets[preset]);
+
+      current.text = currentText;
 
       inputs.text.value = current.text;
       inputs.bgColor.value = current.bgColor;
