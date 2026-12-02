@@ -4,7 +4,7 @@ import { optimize, type Config } from "svgo";
 import { HumanThingsAll } from "./svg/dev/human";
 
 export interface BadgeVariant {
-  text: typeof HumanThingsAll[number],
+  text: typeof HumanThingsAll[number] | string,
   bgColor: string,
   textColor: {
     made: string,

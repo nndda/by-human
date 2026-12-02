@@ -119,11 +119,16 @@ button, .button {
 
 }
 
+label, button, .button {
+  &:hover {
+    color: var(--accent);
+  }
+}
+
 input, label, button, .button {
   cursor: pointer;
 
   &:not([disabled]):hover {
-    color: var(--accent);
     border-color: var(--accent);
     text-decoration: underline;
   }
@@ -151,6 +156,15 @@ input[type="color"] {
   padding: 0;
   border: 0;
   outline: 0;
+  border-radius: var(--br);
+}
+
+input {
+  padding: .25em 0;
+  border: 0;
+  outline: 0;
+  text-indent: 1em;
+  background: var(--br-col-thin);
   border-radius: var(--br);
 }
 
@@ -191,10 +205,18 @@ select {
 
 .fl {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5em;
   white-space: nowrap;
-  /*flex-direction: column;*/
+
+  & > br {
+    flex-basis: 100%;
+  }
+
+  &.nw {
+    flex-wrap: nowrap;
+  }
 }
 
 .li {

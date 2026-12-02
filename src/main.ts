@@ -26,9 +26,15 @@ window.addEventListener("DOMContentLoaded", async () => {
       },
 
       text: elId<HTMLInputElement>("badge-text-select"),
+      textCustom: elId<HTMLInputElement>("badge-text-custom"),
 
     } as const
   ;
+
+  const optHumanThingCustom = d.createElement("option");
+  optHumanThingCustom.textContent = "(Custom text)";
+  optHumanThingCustom.value = "custom";
+  inputs.text.appendChild(optHumanThingCustom);
 
   for (const kind in HumanThings) {
     const optGroup = d.createElement("optgroup");
@@ -45,11 +51,26 @@ window.addEventListener("DOMContentLoaded", async () => {
     inputs.text.appendChild(optGroup);
   }
 
-  inputs.text.value = current.text;
+  inputs.text.value = (HumanThingsAll as string[]).includes(current.text)
+    ? current.text
+    : "custom"
+  ;
 
-  inputs.text.addEventListener("change", () => {
-    current.text = inputs.text.value as typeof HumanThingsAll[number];
+  function badgeTextUpdate() {
+    const val = inputs.text.value;
+
+    current.text = val === "custom"
+      ? inputs.textCustom.value
+      : val
+    ;
+
     updateCurrentBadge();
+  }
+
+  inputs.text.addEventListener("change", badgeTextUpdate);
+  inputs.textCustom.addEventListener("input", () => {
+    inputs.text.value = "custom";
+    badgeTextUpdate();
   });
 
   function getCurrentSVG() {

@@ -5,17 +5,14 @@ export const
     General: [
       "Made",
       "Created",
-      "Designed",
     ],
 
     Software: [
       "Developed",
-      "Programmed",
     ],
 
     Visual: [
       "Illustrated",
-      "Sketched",
     ],
 
     Writing: [
