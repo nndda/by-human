@@ -1,79 +1,31 @@
-import type { BadgeVariant } from "../";
-
-import badgeTemplateDefault from "./template.svg?raw";
-import badgeTemplate88x31 from "./88x31.template.svg?raw";
-
-import { strReplace, saveFile } from "./scripts/util";
-
-import { serialize } from "./scripts/svg";
-import converter from "./scripts/converter";
-
 import { HumanThings, HumanThingsAll } from "../svg/dev/human";
+import { badges, presets } from "./scripts/badges";
+import { current, save } from "./scripts/storage";
+import { elId, strReplace, saveFile } from "./scripts/util";
+import { serialize, responsiviziseifyify } from "./scripts/svg";
+import converter from "./scripts/converter";
 
 window.addEventListener("DOMContentLoaded", async () => {
   const
     d = document
-  , savingIndicator = d.getElementById("saving-indicator")
-  , previewContEl = d.getElementById("preview-container-svg")!
-
-  , badges = {
-
-      default: {
-        template: badgeTemplateDefault,
-      },
-
-      "88x31": {
-        template: badgeTemplate88x31,
-      },
-
-    } as const
-
-  , presets: Record<string, BadgeVariant> = {
-
-      light: {
-        text: "Made",
-        bgColor: "#f6f6f6",
-        textColor: {
-          made: "#0d0e12",
-          withLove: "#a60638",
-          byHuman: "#724c0a",
-        },
-      },
-
-      dark: {
-        text: "Made",
-        bgColor: "#0d0e12",
-        textColor: {
-          made: "#eaeaea",
-          withLove: "#ff6797",
-          byHuman: "#f5cf0e",
-        },
-      },
-
-    } as const
-
-  , savedConf: Partial<BadgeVariant> = JSON.parse(localStorage.getItem("withlovebyhuman__currentBadgeConf") ?? "{}")
-
-  , currentBadgeConf: BadgeVariant = {
-      ... presets.dark,
-      ... savedConf,
-    }
+  , savingIndicator = elId("saving-indicator")
+  , previewContEl = elId("preview-container-svg")
 
   , inputs = {
-      bgColor: d.getElementById("color-bg") as HTMLInputElement,
+      bgColor: elId<HTMLInputElement>("color-bg"),
 
       textColor: {
-        made: d.getElementById("color-text-made") as HTMLInputElement,
-        withLove: d.getElementById("color-text-with-love") as HTMLInputElement,
-        byHuman: d.getElementById("color-text-by-human") as HTMLInputElement,
+        made: elId<HTMLInputElement>("color-text-made"),
+        withLove: elId<HTMLInputElement>("color-text-with-love"),
+        byHuman: elId<HTMLInputElement>("color-text-by-human"),
       },
 
       style: {
-        default: d.getElementById("style-default") as HTMLInputElement,
-        "88x31": d.getElementById("style-8831") as HTMLInputElement,
+        default: elId<HTMLInputElement>("style-default"),
+        "88x31": elId<HTMLInputElement>("style-8831"),
       },
 
-      text: d.getElementById("badge-text-select") as HTMLSelectElement,
+      text: elId<HTMLInputElement>("badge-text-select"),
 
     } as const
   ;
@@ -93,41 +45,15 @@ window.addEventListener("DOMContentLoaded", async () => {
     inputs.text.appendChild(optGroup);
   }
 
-  inputs.text.value = currentBadgeConf.text;
+  inputs.text.value = current.text;
 
   inputs.text.addEventListener("change", () => {
-    currentBadgeConf.text = inputs.text.value as typeof HumanThingsAll[number];
+    current.text = inputs.text.value as typeof HumanThingsAll[number];
     updateCurrentBadge();
   });
 
   function getCurrentSVG() {
     return previewContEl.querySelector("svg") as unknown as SVGSVGElement;
-  }
-
-  function responsiviziseifyifySVG() {
-    const
-      svg = getCurrentSVG()
-                                         // kinda dum
-    , width = getCurrentBadgeStyle() === "88x31" ? "88" : (Math.ceil(
-        svg.getElementsByTagName("text")[0].getBBox().width
-        + 19 // right padding
-      ).toString())
-    ;
-
-    svg.setAttribute("width", width);
-    svg.setAttribute(
-      "viewBox",
-      svg
-        .getAttribute("viewBox")
-        .replace(/0 0 \d+ (\d+)/, "0 0 " + width + " $1")
-      ,
-    );
-  }
-
-  function getCurrentBadgeStyle() {
-    const el = d.querySelector(`input[name="badge-style"]:checked`) as HTMLInputElement;
-    if (el) return el.value as keyof typeof badges;
-    return "default";
   }
 
   for (const styleInput of Object.values(inputs.style)) {
@@ -138,23 +64,31 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   function updateCurrentBadge() {
     requestAnimationFrame(() => {
-      previewContEl.innerHTML = strReplace(badges[getCurrentBadgeStyle()].template, {
-        "{textcontent}": currentBadgeConf.text,
-        "{bgcolor}": currentBadgeConf.bgColor,
-        "{textcolor_made}": currentBadgeConf.textColor.made,
-        "{textcolor_withlove}": currentBadgeConf.textColor.withLove,
-        "{textcolor_byhuman}": currentBadgeConf.textColor.byHuman,
-      });
+      previewContEl.innerHTML = strReplace(
+        badges[
+          (
+            d.querySelector(`input[name="badge-style"]:checked`) as HTMLInputElement
+          )?.value ?? "default"
+        ].template,
+        {
+          "{textcontent}": current.text,
+          "{bgcolor}": current.bgColor,
+          "{textcolor_made}": current.textColor.made,
+          "{textcolor_withlove}": current.textColor.withLove,
+          "{textcolor_byhuman}": current.textColor.byHuman,
+        },
+      );
 
-      responsiviziseifyifySVG();
+      responsiviziseifyify(
+        getCurrentSVG(),
+        inputs.style["88x31"].checked
+          ? 88
+          : undefined
+        ,
+      );
     });
 
-    localStorage.setItem(
-      "withlovebyhuman__currentBadgeConf",
-      JSON.stringify(
-        currentBadgeConf,
-      ),
-    );
+    save();
   }
 
   const
@@ -165,13 +99,13 @@ window.addEventListener("DOMContentLoaded", async () => {
     const btn = d.createElement("button");
     btn.textContent = preset;
     btn.addEventListener("click", () => {
-      Object.assign(currentBadgeConf, presets[preset]);
+      Object.assign(current, presets[preset]);
 
-      inputs.text.value = currentBadgeConf.text;
-      inputs.bgColor.value = currentBadgeConf.bgColor;
-      inputs.textColor.made.value = currentBadgeConf.textColor.made;
-      inputs.textColor.byHuman.value = currentBadgeConf.textColor.byHuman;
-      inputs.textColor.withLove.value = currentBadgeConf.textColor.withLove;
+      inputs.text.value = current.text;
+      inputs.bgColor.value = current.bgColor;
+      inputs.textColor.made.value = current.textColor.made;
+      inputs.textColor.byHuman.value = current.textColor.byHuman;
+      inputs.textColor.withLove.value = current.textColor.withLove;
 
       updateCurrentBadge();
     });
@@ -215,8 +149,8 @@ window.addEventListener("DOMContentLoaded", async () => {
   ;
 
   const
-    dlButtonsContainerPlace = d
-      .getElementById("download-buttons")
+    dlButtonsContainerPlace =
+      elId("download-buttons")
       .getElementsByTagName("p")[0] // dum
   , dlButtons: HTMLButtonElement[] = []
   ;
@@ -242,27 +176,27 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   // TODO: heavens forgive me
-  inputs.bgColor.value = currentBadgeConf.bgColor;
+  inputs.bgColor.value = current.bgColor;
   inputs.bgColor.addEventListener("input", () => {
-    currentBadgeConf.bgColor = inputs.bgColor.value;
+    current.bgColor = inputs.bgColor.value;
     updateCurrentBadge();
   });
 
-  inputs.textColor.made.value = currentBadgeConf.textColor.made;
+  inputs.textColor.made.value = current.textColor.made;
   inputs.textColor.made.addEventListener("input", () => {
-    currentBadgeConf.textColor.made = inputs.textColor.made.value;
+    current.textColor.made = inputs.textColor.made.value;
     updateCurrentBadge();
   });
 
-  inputs.textColor.withLove.value = currentBadgeConf.textColor.withLove;
+  inputs.textColor.withLove.value = current.textColor.withLove;
   inputs.textColor.withLove.addEventListener("input", () => {
-    currentBadgeConf.textColor.withLove = inputs.textColor.withLove.value;
+    current.textColor.withLove = inputs.textColor.withLove.value;
     updateCurrentBadge();
   });
 
-  inputs.textColor.byHuman.value = currentBadgeConf.textColor.byHuman;
+  inputs.textColor.byHuman.value = current.textColor.byHuman;
   inputs.textColor.byHuman.addEventListener("input", () => {
-    currentBadgeConf.textColor.byHuman = inputs.textColor.byHuman.value;
+    current.textColor.byHuman = inputs.textColor.byHuman.value;
     updateCurrentBadge();
   });
 

@@ -42,3 +42,7 @@ export function removeRx(svg: SVGSVGElement) {
     rxBruhEl.setAttribute("rx", rxBruhPrev);
   };
 }
+
+export function elId<T extends HTMLElement>(selector: string): T {
+  return document.getElementById(selector) as T;
+}
