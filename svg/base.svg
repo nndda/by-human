@@ -21,14 +21,13 @@
     y="18"
     x="1ch"
     fill="{textColor_made}"
-    style="font: 16px monospace"
+    style="font:700 16px monospace"
     letter-spacing=".1ch"
   ><!--
     --><tspan>{textcontent}</tspan><!--
 
     --><tspan
         dy="-4"
-        style="font:700 16px monospace"
     ><!--
 
       --><tspan fill="{textColor_withLove}" dx="1ch">with ♥</tspan><!--
