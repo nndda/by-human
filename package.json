@@ -20,9 +20,9 @@
     "@types/bun": "^1.4.5",
     "svgo": "^4.1.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.3"
   },
   "dependencies": {
-    "imagescript": "^4.2.1"
+    "imagescript": "^4.3.0"
   }
 }
