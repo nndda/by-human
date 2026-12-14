@@ -25,7 +25,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         "88x31": elId<HTMLInputElement>("style-8831"),
       },
 
-      text: elId<HTMLInputElement>("badge-text-select"),
+      text: elId<HTMLSelectElement>("badge-text-select"),
       textCustom: elId<HTMLInputElement>("badge-text-custom"),
 
     } as const
@@ -120,13 +120,12 @@ window.addEventListener("DOMContentLoaded", async () => {
     const btn = d.createElement("button");
     btn.textContent = preset;
     btn.addEventListener("click", () => {
-      const currentText = inputs.text.value as typeof HumanThingsAll[number];
-
       Object.assign(current, presets[preset]);
 
-      current.text = currentText;
+      if (inputs.text.value === "custom") {
+        current.text = inputs.textCustom.value;
+      }
 
-      inputs.text.value = current.text;
       inputs.bgColor.value = current.bgColor;
       inputs.textColor.made.value = current.textColor.made;
       inputs.textColor.byHuman.value = current.textColor.byHuman;
